@@ -1,80 +1,92 @@
-﻿import { readFileSync, writeFileSync } from 'node:fs'
-
-const user = 'ekjot9105-commits'
-const headers = { Accept: 'application/vnd.github+json' }
-if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN
-
-async function get(path) {
-  const response = await fetch('https://api.github.com/users/' + user + path, { headers })
-  if (!response.ok) throw new Error('GitHub API returned ' + response.status)
-  return response.json()
+import {readFileSync,writeFileSync} from 'node:fs'
+const user='ekjot9105-commits'
+const headers={'User-Agent':'BEYOND-profile'}
+if(process.env.GITHUB_TOKEN) headers.Authorization='Bearer '+process.env.GITHUB_TOKEN
+async function api(path){
+  const r=await fetch('https://api.github.com/'+path,{headers})
+  if(!r.ok) throw Error(path+' '+r.status)
+  return r.json()
 }
-
-const profile = await get('')
-const repos = []
-for (let page = 1; ; page++) {
-  const batch = await get('/repos?type=owner&sort=pushed&per_page=100&page=' + page)
-  repos.push(...batch.filter(r => !r.private && !r.fork && r.name !== user))
-  if (batch.length < 100) break
-}
-
-
-const projects = repos.filter(r => !r.archived && r.language)
-import {worlds,tally} from './vote.mjs'
-const url='https://github.com/'+user+'/'+user
-const issues=[]
-for(let page=1;;page++){
-  const res=await fetch('https://api.github.com/repos/'+user+'/'+user+'/issues?state=all&sort=created&direction=asc&per_page=100&page='+page,{headers})
-  if(!res.ok) throw Error('Votes unavailable '+res.status)
-  const batch=await res.json()
-  issues.push(...batch)
-  if(batch.length<100) break
-}
-const log=tally(issues,new Date().toISOString().slice(0,10))
-const location=log.at(-1)?.winner || 'Earth'
-const colors=['#61acff','#fc8056','#bfe7eb','#f2bf71']
+const calendar=await fetch('https://github.com/users/'+user+'/contributions',{headers:{'Accept-Language':'en-US'}})
+if(!calendar.ok)throw Error('Calendar '+calendar.status)
+const html=await calendar.text()
 const counts=new Map()
-for(const r of projects) counts.set(r.language,1+(counts.get(r.language)||0))
-const top=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,4)
-const chart=top.map(([lang,n],i)=>`<g transform="translate(42 ${232+i*40})"><text>${lang.replaceAll('&','&amp;').replaceAll('<','&lt;')}</text><rect x="235" y="-14" width="515" height="12" fill="#172338"/><rect x="235" y="-14" width="${515*n/top[0][1]}" height="12" fill="${colors[i]}"/><text x="810" text-anchor="end">${n}</text></g>`).join('\n')
-function svg(file,h,body){
-  writeFileSync('assets/'+file+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="896" height="${h}" viewBox="0 0 896 ${h}">
-<rect width="100%" height="100%" fill="#050b18"/>
-<g font-family="monospace" font-size="22" fill="#e4edff">${body}</g></svg>\n`)
+for(const [,id,n] of html.matchAll(/<tool-tip[^>]*for="(contribution-day-component-[^"]+)"[^>]*>(No|[\d,]+) contributions? on /g)){
+  counts.set(id,n==='No'?0:Number(n.replaceAll(',','')))
 }
-const months=Array(12).fill(0)
-const now=new Date()
-for(const r of projects){
-  const d=new Date(r.created_at)
-  const index=11-(now.getUTCFullYear()-d.getUTCFullYear())*12-now.getUTCMonth()+d.getUTCMonth()
-  if(index>=0 && index<12) months[index]++
+const days=[]
+for(const [cell] of html.matchAll(/<td[^>]*data-date="[^"]+"[^>]*>/g)){
+  const date=cell.match(/data-date="([^"]+)"/)[1]
+  const id=cell.match(/id="([^"]+)"/)?.[1]
+  if(counts.has(id)) days.push({date,n:counts.get(id)})
 }
-const bars=months.map((n,i)=>{
-  const h=n*70/Math.max(1,...months)
-  const m=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-11+i,1)).toLocaleString('en',{month:'short',timeZone:'UTC'})
-  return `<g transform="translate(${73+i*68} 139)" text-anchor="middle"><rect x="-22" y="-${h}" width="44" height="${h||1}" fill="#ff946d"/><text y="${-h-6}">${n}</text><text y="27" fill="#aac0db">${m}</text></g>`
-}).join('')
-svg('activity',385,`<text x="42" y="32" font-size="16" letter-spacing="2">PROJECTS CREATED   /   LAST 12 MONTHS</text>${bars}<path d="M42 191H850" stroke="#30405a"/>${chart}`)
-const cards=worlds.map(w=>{
-  const href=url+'/issues/new?title='+encodeURIComponent('BEYOND vote / '+w)+'&amp;body=Submit%20without%20changing%20the%20title.'
-  return '<a href="'+href+'"><img width="32%" src="assets/'+w.toLowerCase()+'.svg" alt="Vote for '+w+'"></a>'
+days.sort((a,b)=>a.date.localeCompare(b.date))
+if(days.length<365 || days.length!==counts.size) throw Error('Incomplete contribution calendar: '+days.length)
+const sum=arr=>arr.reduce((a,b)=>a+b,0)
+const year=days.slice(-365)
+const total=sum(year.map(d=>d.n))
+const weeks=Array.from({length:26},(_,i)=>sum(days.slice(-182+i*7,-175+i*7||undefined).map(d=>d.n)))
+const peak=Math.max(...weeks)
+const repoList=[]
+for(let page=1;;page++){
+  const batch=await api('users/'+user+'/repos?type=owner&per_page=100&sort=pushed&page='+page)
+  repoList.push(...batch.filter(r=>!r.fork&&!r.private&&r.name!==user))
+  if(batch.length<100)break
+}
+const bytes=new Map()
+for(const r of repoList){
+  if(!r.size)continue
+  const langs=await api('repos/'+r.full_name+'/languages')
+  for(const [l,n] of Object.entries(langs))bytes.set(l,(bytes.get(l)||0)+n)
+}
+const languages=[...bytes].sort((a,b)=>b[1]-a[1])
+const size=sum([...bytes.values()])
+if(!size)throw Error('No languages')
+if(languages.length>6)languages.push(['Other',sum(languages.splice(5).map(pair=>pair[1]))])
+const merged=await api('search/issues?q=author:'+user+'+is:pr+is:merged+-user:'+user+'&sort=created&order=desc')
+if(merged.incomplete_results)throw Error('Incomplete PR search')
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const coral='#ff936e',ice='#92dfff',white='#f5f9ff',gray='#adbfd6'
+function label(x,y,t,px=20,color=white,anchor='start'){
+ return `<text x="${x}" y="${y}" font-size="${px}" fill="${color}" text-anchor="${anchor}">${esc(t)}</text>`
+}
+const palette=[coral,ice,'#b0a0ff','#ffd482','#5ed6b6','#92a2bd']
+let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 570" width="1000" height="570">
+<defs><linearGradient id="bg" x2="1" y2=".6"><stop stop-color="#112440"/><stop offset="1" stop-color="#040915"/></linearGradient>
+<linearGradient id="bar" x2="0" y2="1"><stop stop-color="#a1e6ff"/><stop offset="1" stop-color="#3375c4"/></linearGradient></defs>
+<rect width="1000" height="570" rx="24" fill="url(#bg)"/>
+<g font-family="Arial,sans-serif">
+<g fill="none" stroke="#86caff" opacity=".17" transform="translate(851 18) rotate(-25)">
+<ellipse rx="242" ry="72"/><ellipse rx="304" ry="94"/><ellipse rx="360" ry="116"/></g>
+<circle cx="903" cy="89" r="5" fill="#ff936e"/>
+`
+svg+=label(42,47,'B E Y O N D    /    CONTRIBUTIONS',18,coral)+label(958,47,year[0].date+'   —   '+year.at(-1).date,18,gray,'end')
+for(const [i,[value,title]] of [[total,'Contributions'],[year.filter(d=>d.n).length,'Active days'],[sum(weeks.slice(-4)),'Last 28 days'],[repoList.length,'Public projects']].entries()){
+ svg+=label(42+i*240,120,value.toLocaleString('en-US'),51)+label(44+i*240,153,title,21,gray)
+}
+svg+='<path d="M42 186H958M42 388H958" stroke="#32465d"/>'
+svg+=label(42,227,'Weekly activity',25)+label(958,227,'26 weeks    /    Peak '+peak,20,coral,'end')
+weeks.forEach((n,i)=>{
+ const h=Math.max(3,112*n/(peak||1))
+ svg+=`<rect x="${44+i*35.5}" y="${365-h}" width="24" height="${h}" rx="4" fill="${!n?'#31415a':n===peak?coral:'url(#bar)'}"><title>${n} contributions</title></rect>`
 })
-const snapshot=[
-  '**Orbiting '+location+'.** Choose a world below and submit the prefilled public issue to vote.',
-  '<p align="center">'+cards.join(' ')+'</p>',
-  ...(log.length?['[Flight log](flights.json) · '+log.slice(-3).reverse().map(x=>x.day+' → '+x.winner).join(' · ')]:[])
-]
-writeFileSync('flights.json',JSON.stringify(log,null,2)+'\n')
+svg+=label(42,429,'Languages',25)+label(958,429,'Share of code by bytes',19,gray,'end')
+let x=42
+languages.forEach(([l,n],i)=>{
+ const w=n/size*916
+ svg+=`<rect x="${x}" y="450" width="${w}" height="12" fill="${palette[i]}"/>`
+ x+=w
+ const col=42+(i%3)*314,row=503+Math.floor(i/3)*38
+ svg+=`<circle cx="${col+6}" cy="${row-7}" r="6" fill="${palette[i]}"/>`+label(col+24,row,l,21)+label(col+277,row,(100*n/size).toFixed(1)+'%',21,palette[i],'end')
+})
+writeFileSync('assets/activity.svg',svg+'</g></svg>\n')
+const alt=total+' contributions in 365 days. '+languages.map(([l,n])=>l+' '+(100*n/size).toFixed(1)+'%').join(', ')
 const activity=[
-  '![Monthly project counts '+months.join(', ')+' · '+top.map(([l,n])=>l+' '+n).join(' · ')+'](assets/activity.svg)',
-  'Monthly project starts and top primary languages across **'+projects.length+'** public projects with a detected language. Forks, archives and this profile are excluded.',
-  '**Recently pushed**　 ·　 '+profile.public_repos+' public repositories overall',
-  projects.slice(0,3).map(r=>'- '+r.pushed_at.slice(0,10)+'　['+r.name+']('+r.html_url+'/commits)').join('\n')
+  '!['+alt+'](assets/activity.svg)',
+  '<sub>GitHub profile calendar · Public projects and language totals exclude forks and this profile. [View contribution history](https://github.com/'+user+'?tab=overview)</sub>',
+  '**Recently updated**　'+repoList.filter(r=>r.language&&!r.archived).slice(0,3).map(r=>'['+r.name+']('+r.html_url+')').join(' · ')
 ]
-let file=readFileSync('README.md','utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
-for(const [name,parts] of Object.entries({snapshot,activity})){
-  const start='<!-- '+name+' -->', end='<!-- /'+name+' -->'
-  if(!file.includes(start)||!file.includes(end)) throw Error('Missing '+name)
-  file=file.split(start)[0]+start+'\n'+parts.join('\n\n')+'\n'+end+file.split(end)[1]
-}
-writeFileSync('README.md',file)
+const file=readFileSync('README.md','utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
+const pattern=/<!-- activity -->[\s\S]*?<!-- \/activity -->/
+if(!pattern.test(file))throw Error('Missing markers')
+writeFileSync('README.md',file.replace(pattern,()=> '<!-- activity -->\n'+activity.join('\n\n')+'\n<!-- /activity -->').replace(/\d+ merged pull requests outside/,merged.total_count+' merged pull requests outside'))

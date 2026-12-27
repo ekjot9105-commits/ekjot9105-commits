@@ -8,22 +8,30 @@ I’m **Ekjot Singh**. I build interactive worlds and tools for finding the few 
 
 The ship above is the one I built for [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio). I used React, TypeScript and Three.js to connect seven destinations in a single flight. **[Take the controls](https://ekjot9105-commits.github.io/Ekjot_portfolio/)** and select the ship to enter the cockpit.
 
-### 01　/　Where should we fly next?
+### 01　/　Contributions
 
-<!-- snapshot -->
-**Orbiting Earth.** Choose a world below and submit the prefilled public issue to vote.
+<!-- activity -->
+![558 contributions in 365 days. TypeScript 57.9%, Python 20.4%, JavaScript 16.9%, CSS 2.0%, Java 1.9%, Other 0.9%](assets/activity.svg)
 
-<p align="center"><a href="https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Mars&amp;body=Submit%20without%20changing%20the%20title."><img width="32%" src="assets/mars.svg" alt="Vote for Mars"></a> <a href="https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Europa&amp;body=Submit%20without%20changing%20the%20title."><img width="32%" src="assets/europa.svg" alt="Vote for Europa"></a> <a href="https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Titan&amp;body=Submit%20without%20changing%20the%20title."><img width="32%" src="assets/titan.svg" alt="Vote for Titan"></a></p>
-<!-- /snapshot -->
+<sub>GitHub profile calendar · Public projects and language totals exclude forks and this profile. [View contribution history](https://github.com/ekjot9105-commits?tab=overview)</sub>
 
-<details>
-<summary>How voting works</summary>
+**Recently updated**　[ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode) · [Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio) · [BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe)
+<!-- /activity -->
 
-Your last vote each UTC day counts. The ship moves on the next daily refresh. Ties go to the world that reached the winning count first.
+### 02　/　Open source
 
-</details>
+[4 merged pull requests outside my own repositories](https://github.com/pulls?q=is%3Apr+author%3Aekjot9105-commits+is%3Amerged+-user%3Aekjot9105-commits)
 
-### 02　/　Inside the builds
+At [Vicharanashala · FLN](https://github.com/vicharanashala/fln), I worked on how teachers access accounts, submit assessments and review student work.
+
+| Merged change | What I contributed |
+| --- | --- |
+| [PDF evaluation · #878](https://github.com/vicharanashala/fln/pull/878) | Fixed the page count per child and made unreadable PDFs return an error instead of hanging. |
+| [Teacher accounts · #873](https://github.com/vicharanashala/fln/pull/873) | Added teacher account provisioning, checked roles and removed password hashes from responses. |
+| [Assessment modes · #877](https://github.com/vicharanashala/fln/pull/877) | Mapped concepts to written, observed or combined assessments. |
+| [Contributor guide · #864](https://github.com/vicharanashala/fln/pull/864) | Wrote the repository onboarding guide for new contributors. |
+
+### 03　/　Selected projects
 
 <table>
 <tr><td width="39%"><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti"><img src="assets/drishti.png" alt="DRISHTI synthetic vehicle crossing"></a></td>
@@ -57,19 +65,5 @@ A payment deadline moves from 15 to 45 days. Compare sample clauses side by side
 
 </td></tr>
 </table>
-
-### 03　/　Engineering activity
-
-<!-- activity -->
-![Monthly project counts 0, 0, 0, 1, 0, 0, 2, 3, 5, 2, 2, 1 · TypeScript 9 · Java 3 · Python 3 · JavaScript 1](assets/activity.svg)
-
-Monthly project starts and top primary languages across **16** public projects with a detected language. Forks, archives and this profile are excluded.
-
-**Recently pushed**　 ·　 22 public repositories overall
-
-- 2026-12-27　[Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio/commits)
-- 2026-12-26　[ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode/commits)
-- 2026-11-29　[BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe/commits)
-<!-- /activity -->
 
 [All repositories](https://github.com/ekjot9105-commits?tab=repositories)　 /　 [Daily refresh](https://github.com/ekjot9105-commits/ekjot9105-commits/actions/workflows/profile.yml)　 /　 [Contact me](https://ekjot9105-commits.github.io/Ekjot_portfolio/#contact)
