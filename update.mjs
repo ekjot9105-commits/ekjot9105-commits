@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+﻿import { readFileSync, writeFileSync } from 'node:fs'
 
 const user = 'ekjot9105-commits'
 const headers = { Accept: 'application/vnd.github+json' }
@@ -20,55 +20,68 @@ for (let page = 1; ; page++) {
 
 
 const projects = repos.filter(r => !r.archived && r.language)
-const latest = projects.slice(0, 4)
-const groups = new Map()
-for (const repo of projects) {
-  if (!groups.has(repo.language)) groups.set(repo.language, [])
-  groups.get(repo.language).push(repo)
+import {worlds,tally} from './vote.mjs'
+const url='https://github.com/'+user+'/'+user
+const issues=[]
+for(let page=1;;page++){
+  const res=await fetch('https://api.github.com/repos/'+user+'/'+user+'/issues?state=all&sort=created&direction=asc&per_page=100&page='+page,{headers})
+  if(!res.ok) throw Error('Votes unavailable '+res.status)
+  const batch=await res.json()
+  issues.push(...batch)
+  if(batch.length<100) break
 }
-const bands = [...groups].sort(([a,x],[b,y]) => y.length-x.length || a.localeCompare(b))
-if (bands.length > 5) bands.push(['Other', bands.splice(4).flatMap(([,list]) => list)])
-const colors = ['#ff956c','#93cfff','#ceb1ff','#77e5cd','#ffe2ad']
-const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-let chart = ''
-for (const [i,[name,list]] of bands.entries()) {
-  const color = colors[i]
-  const radius = 42 + i * 84 / Math.max(1,bands.length-1)
-  const y = 110 + 34*i
-  chart += `<circle r="${radius}" fill="none" stroke="${color}" stroke-opacity=".34"/>
-    <g transform="translate(251 ${y-145})" fill="${color}">
-    <circle r="5"/><text x="18" y="6">${escape(name)}</text><text x="302" y="6" text-anchor="end">${list.length}</text></g><g class="orbit" style="animation-duration:${65+i*25}s">\n`
-  list.sort((a,b) => a.id-b.id).forEach((repo,j) => {
-    const angle = 2*Math.PI*j/list.length + i*2.4 + .45
-    const x = (radius*Math.cos(angle)).toFixed(2)
-    const y = (radius*Math.sin(angle)).toFixed(2)
-    chart += `<g transform="translate(${x} ${y})"><title>${escape(repo.name)}</title>
-${repo===latest[0] ? '<circle class="ping" r="11" stroke="white" fill="none"/>' : ''}
-      <circle r="5" fill="${color}"/></g>\n`
-  })
-  chart += '</g>'
+const log=tally(issues,new Date().toISOString().slice(0,10))
+const location=log.at(-1)?.winner || 'Earth'
+const planets=['Earth',...worlds]
+const colors=['#61acff','#fc8056','#bfe7eb','#f2bf71']
+const nodes=planets.map((w,i)=>{
+  const c=colors[i],x=112+i*224,active=w===location
+  return `<radialGradient id="p${i}" cx=".25" cy=".24" r=".79"><stop stop-color="#fff"/><stop offset=".33" stop-color="${c}"/><stop offset="1" stop-color="#0a1123"/></radialGradient>
+  <g transform="translate(${x} 74)">
+${active?'<circle r="46" stroke="#ff946d" fill="none" stroke-dasharray="4 5"/><path d="M-6 -63H6L0 -53Z" fill="#ff946d"/>':''}
+  <circle r="${[32,25,18,29][i]}" fill="url(#p${i})"/>
+  <text y="78" fill="${active?'#ff946d':'#e5edff'}">${w}</text></g>`
+}).join('\n')
+const counts=new Map()
+for(const r of projects) counts.set(r.language,1+(counts.get(r.language)||0))
+const top=[...counts].sort((a,b)=>b[1]-a[1]).slice(0,4)
+const chart=top.map(([lang,n],i)=>`<g transform="translate(42 ${232+i*40})"><text>${lang.replaceAll('&','&amp;').replaceAll('<','&lt;')}</text><rect x="235" y="-14" width="515" height="12" fill="#172338"/><rect x="235" y="-14" width="${515*n/top[0][1]}" height="12" fill="${colors[i]}"/><text x="810" text-anchor="end">${n}</text></g>`).join('\n')
+function svg(file,h,body){
+  writeFileSync('assets/'+file+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="896" height="${h}" viewBox="0 0 896 ${h}">
+<rect width="100%" height="100%" fill="#050b18"/>
+<g font-family="monospace" font-size="22" fill="#e4edff">${body}</g></svg>\n`)
 }
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290">
-<style>@media(prefers-reduced-motion:no-preference){.orbit{animation:spin linear infinite}.ping{animation:p 2s infinite}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes p{50%{opacity:.28}}</style>
-<defs><radialGradient id="sun"><stop stop-color="#fffde3"/><stop offset=".23" stop-color="#ffa563"/><stop offset=".25" stop-color="#ff612e" stop-opacity=".5"/><stop offset="1" stop-color="#ff612e" stop-opacity="0"/></radialGradient>
-<pattern id="dust" width="139" height="97" patternUnits="userSpaceOnUse" fill="#89bcff" opacity=".44"><circle cx="26" cy="17" r="1"/><circle cx="92" cy="71" r=".7"/><circle cx="56" cy="39" r=".55"/></pattern></defs>
-<rect width="900" height="290" fill="#050a17"/><rect width="900" height="290" fill="url(#dust)"/>
-<g font-family="monospace" font-size="19" fill="#f6f8ff">
-<g transform="translate(223 145)"><circle r="48" fill="url(#sun)"/>
-${chart}</g>
-<text x="470" y="58" font-size="16" letter-spacing="3" fill="#bccfe9">PRIMARY LANGUAGE</text>
-<path stroke="#334359" d="M470 74H780"/>
-</g></svg>`
-writeFileSync('orbits-still.svg', svg.replace(/<style>.*?<\/style>/,'') + '\n')
-writeFileSync('orbits.svg', svg + '\n')
-const snapshot = [
-  `<a href="https://github.com/${user}?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="orbits-still.svg"><img width="100%" src="orbits.svg" alt="${bands.map(([name,list]) => name+' '+list.length).join(' · ')}"></picture></a>`, '',
-  'Each dot represents a public, non-archived project with a primary language. Forks are excluded. The white ring marks the latest push.', '',
-  '**Latest pushes**', '',
-  ...latest.map(r => `- \`${r.pushed_at.slice(0,10)}\`　[${r.name}](${r.html_url})`), '',
-  `Public repositories **${profile.public_repos}** · Stars on original projects **${repos.reduce((n,r) => n + r.stargazers_count, 0)}** · Followers **${profile.followers}**`, ''
-].join('\n')
-const file = readFileSync('README.md','utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
-const pattern = /<!-- snapshot -->[\s\S]*?<!-- \/snapshot -->/
-if (!pattern.test(file)) throw new Error('Missing README markers')
-writeFileSync('README.md', file.replace(pattern, () => '<!-- snapshot -->\n' + snapshot + '\n<!-- /snapshot -->'))
+svg('route',180,`<path d="M112 74H784" stroke="#647798" stroke-dasharray="4 7"/><g text-anchor="middle">${nodes}</g>`)
+const months=Array(12).fill(0)
+const now=new Date()
+for(const r of projects){
+  const d=new Date(r.created_at)
+  const index=11-(now.getUTCFullYear()-d.getUTCFullYear())*12-now.getUTCMonth()+d.getUTCMonth()
+  if(index>=0 && index<12) months[index]++
+}
+const bars=months.map((n,i)=>{
+  const h=n*70/Math.max(1,...months)
+  const m=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-11+i,1)).toLocaleString('en',{month:'short',timeZone:'UTC'})
+  return `<g transform="translate(${73+i*68} 139)" text-anchor="middle"><rect x="-22" y="-${h}" width="44" height="${h||1}" fill="#ff946d"/><text y="${-h-6}">${n}</text><text y="27" fill="#aac0db">${m}</text></g>`
+}).join('')
+svg('activity',385,`<text x="42" y="32" font-size="16" letter-spacing="2">PROJECTS CREATED   /   LAST 12 MONTHS</text>${bars}<path d="M42 191H850" stroke="#30405a"/>${chart}`)
+const links=worlds.map(w=>'[Vote for '+w+']('+url+'/issues/new?title='+encodeURIComponent('BEYOND vote / '+w)+'&body=Destination%20selected.%20Submit%20without%20changing%20the%20title.)')
+const snapshot=[
+  '![Flight path · Current location '+location+'](assets/route.svg)',
+  '**In orbit around '+location+'**　 /　 '+links.join('　 ·　 '),
+  log.length?'[Flight log](flights.json) · '+log.slice(-3).reverse().map(x=>x.day+' → '+x.winner).join(' · '):'The first crew decides where we go.'
+]
+writeFileSync('flights.json',JSON.stringify(log,null,2)+'\n')
+const activity=[
+  '![Monthly project counts '+months.join(', ')+' · '+top.map(([l,n])=>l+' '+n).join(' · ')+'](assets/activity.svg)',
+  'Monthly project starts and top primary languages across **'+projects.length+'** public projects with a detected language. Forks, archives and this profile are excluded.',
+  '**Recently pushed**　 ·　 '+profile.public_repos+' public repositories overall',
+  projects.slice(0,3).map(r=>'- '+r.pushed_at.slice(0,10)+'　['+r.name+']('+r.html_url+'/commits)').join('\n')
+]
+let file=readFileSync('README.md','utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
+for(const [name,parts] of Object.entries({snapshot,activity})){
+  const start='<!-- '+name+' -->', end='<!-- /'+name+' -->'
+  if(!file.includes(start)||!file.includes(end)) throw Error('Missing '+name)
+  file=file.split(start)[0]+start+'\n'+parts.join('\n\n')+'\n'+end+file.split(end)[1]
+}
+writeFileSync('README.md',file)

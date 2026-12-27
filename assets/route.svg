@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="180" viewBox="0 0 896 180">
+<rect width="100%" height="100%" fill="#050b18"/>
+<g font-family="monospace" font-size="22" fill="#e4edff"><path d="M112 74H784" stroke="#647798" stroke-dasharray="4 7"/><g text-anchor="middle"><radialGradient id="p0" cx=".25" cy=".24" r=".79"><stop stop-color="#fff"/><stop offset=".33" stop-color="#61acff"/><stop offset="1" stop-color="#0a1123"/></radialGradient>
+  <g transform="translate(112 74)">
+<circle r="46" stroke="#ff946d" fill="none" stroke-dasharray="4 5"/><path d="M-6 -63H6L0 -53Z" fill="#ff946d"/>
+  <circle r="32" fill="url(#p0)"/>
+  <text y="78" fill="#ff946d">Earth</text></g>
+<radialGradient id="p1" cx=".25" cy=".24" r=".79"><stop stop-color="#fff"/><stop offset=".33" stop-color="#fc8056"/><stop offset="1" stop-color="#0a1123"/></radialGradient>
+  <g transform="translate(336 74)">
+
+  <circle r="25" fill="url(#p1)"/>
+  <text y="78" fill="#e5edff">Mars</text></g>
+<radialGradient id="p2" cx=".25" cy=".24" r=".79"><stop stop-color="#fff"/><stop offset=".33" stop-color="#bfe7eb"/><stop offset="1" stop-color="#0a1123"/></radialGradient>
+  <g transform="translate(560 74)">
+
+  <circle r="18" fill="url(#p2)"/>
+  <text y="78" fill="#e5edff">Europa</text></g>
+<radialGradient id="p3" cx=".25" cy=".24" r=".79"><stop stop-color="#fff"/><stop offset=".33" stop-color="#f2bf71"/><stop offset="1" stop-color="#0a1123"/></radialGradient>
+  <g transform="translate(784 74)">
+
+  <circle r="29" fill="url(#p3)"/>
+  <text y="78" fill="#e5edff">Titan</text></g></g></g></svg>

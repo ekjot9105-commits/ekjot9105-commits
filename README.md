@@ -1,40 +1,72 @@
-<a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="beyond-still.svg"><img width="100%" src="beyond.svg" alt="Ekjot Singh · BEYOND — enter my 3D portfolio"></picture></a>
+<a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/flight.png"><img width="100%" src="assets/flight.webp" alt="Ekjot Singh · Mission Control · Fly the BEYOND spacecraft"></picture></a>
 
 <p align="center">
-  <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/">Fly through BEYOND</a>　 /　 <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#overview">Quick overview</a>　 /　 <a href="https://www.linkedin.com/in/ekjot-singh-088814374/">LinkedIn</a>
+  <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/">Fly BEYOND</a>　 /　 <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#overview">Quick overview</a>　 /　 <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/Ekjot-Singh.pdf">Résumé</a>　 /　 <a href="https://www.linkedin.com/in/ekjot-singh-088814374/">LinkedIn</a>
 </p>
 
-I’m Ekjot. I like building interfaces that let people explore at their own pace. In [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio), I built a continuous flight through seven destinations with React and Three.js. You can take the controls, ride along, or skip the flight entirely.
+I’m **Ekjot Singh**. I build interactive worlds and tools for finding the few seconds of footage, lines of text or changes in a contract that matter.
 
-### 01　/　[Kepler](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects)　·　Selected work
+The ship above is the one I built for [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio). I used React, TypeScript and Three.js to connect seven destinations in a single flight. **[Take the controls](https://ekjot9105-commits.github.io/Ekjot_portfolio/)** and select the ship to enter the cockpit.
 
-Three ways to find a moment, a passage, or a change buried in hours of material.
-
-**[DRISHTI ↗](https://github.com/ekjot9105-commits/DRISHTI)**　 ·　 Python / YOLOv8 / ByteTrack / FastAPI<br>
-A camera catches someone crossing a restricted line. The dashboard marks the event on a timeline so an operator can replay the footage and decide what happened.
-
-**[Lecture AI ↗](https://github.com/ekjot9105-commits/rag_based_AI)**　 ·　 Python / Embeddings / Pandas<br>
-Remember the concept but forgot which lecture covered it? Ask a question and the assistant searches the transcripts for relevant passages before writing an answer.
-
-**[Lexora ↗](https://github.com/ekjot9105-commits/Legal-Document-Intelligence-Platform)**　 ·　 Document search / Clause comparison<br>
-Compare two versions of an agreement side by side. Each explanation keeps the original wording within reach so you can check exactly what changed.
-
-### 02　/　[Helios](https://ekjot9105-commits.github.io/Ekjot_portfolio/#skills)　·　Repository orbits
+### 01　/　Choose the next destination
 
 <!-- snapshot -->
-<a href="https://github.com/ekjot9105-commits?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce)" srcset="orbits-still.svg"><img width="100%" src="orbits.svg" alt="TypeScript 9 · Java 3 · Python 3 · JavaScript 1"></picture></a>
+![Flight path · Current location Earth](assets/route.svg)
 
-Each dot represents a public, non-archived project with a primary language. Forks are excluded. The white ring marks the latest push.
+**In orbit around Earth**　 /　 [Vote for Mars](https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Mars&body=Destination%20selected.%20Submit%20without%20changing%20the%20title.)　 ·　 [Vote for Europa](https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Europa&body=Destination%20selected.%20Submit%20without%20changing%20the%20title.)　 ·　 [Vote for Titan](https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Titan&body=Destination%20selected.%20Submit%20without%20changing%20the%20title.)
 
-**Latest pushes**
-
-- `2026-12-27`　[Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio)
-- `2026-12-26`　[ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode)
-- `2026-11-29`　[BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe)
-- `2026-11-19`　[rag_based_AI](https://github.com/ekjot9105-commits/rag_based_AI)
-
-Public repositories **22** · Stars on original projects **1** · Followers **1**
-
+The first crew decides where we go.
 <!-- /snapshot -->
 
-<sub>Updated daily via [GitHub Actions](https://github.com/ekjot9105-commits/ekjot9105-commits/actions/workflows/profile.yml)　 /　 [All repositories ↗](https://github.com/ekjot9105-commits?tab=repositories)　 /　 [Voyager · Contact ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#contact)</sub>
+Pick a destination and submit the prefilled public GitHub issue. Your last vote each UTC day counts. The ship moves on the next daily refresh. Ties go to the destination that reached the winning count first.
+
+### 02　/　Inside the builds
+
+<table>
+<tr><td width="39%"><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti"><img src="assets/drishti.png" alt="DRISHTI synthetic vehicle crossing"></a></td>
+<td>
+
+**DRISHTI**　 /　 Computer vision
+
+When did the vehicle cross the line? Scrub through a simulated track to see the exact frame. In the full project, ByteTrack keeps a vehicle’s identity across frames so a reviewer can follow the event.
+
+[Review a crossing ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti) · [Python source](https://github.com/ekjot9105-commits/DRISHTI)
+
+</td></tr>
+<tr><td><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture"><img src="assets/lecture.png" alt="Saved lecture retrieval results"></a></td>
+<td>
+
+**Lecture AI**　 /　 Semantic search
+
+Ask what an HTML tag is and a search can return a passage about file extensions. Inspect a saved run to see which transcript excerpts the model received.
+
+[Inspect the retrieval ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture) · [Python source](https://github.com/ekjot9105-commits/rag_based_AI)
+
+</td></tr>
+<tr><td><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lexora"><img src="assets/lexora.png" alt="Two sample contract drafts with the changed wording highlighted"></a></td>
+<td>
+
+**Lexora**　 /　 Document comparison
+
+A payment deadline moves from 15 to 45 days. Compare sample clauses side by side and check the explanation against the original wording.
+
+[Compare drafts ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lexora) · [Source](https://github.com/ekjot9105-commits/Legal-Document-Intelligence-Platform)
+
+</td></tr>
+</table>
+
+### 03　/　Engineering activity
+
+<!-- activity -->
+![Monthly project counts 0, 0, 0, 1, 0, 0, 2, 3, 5, 2, 2, 1 · TypeScript 9 · Java 3 · Python 3 · JavaScript 1](assets/activity.svg)
+
+Monthly project starts and top primary languages across **16** public projects with a detected language. Forks, archives and this profile are excluded.
+
+**Recently pushed**　 ·　 22 public repositories overall
+
+- 2026-12-27　[Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio/commits)
+- 2026-12-26　[ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode/commits)
+- 2026-11-29　[BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe/commits)
+<!-- /activity -->
+
+[All repositories](https://github.com/ekjot9105-commits?tab=repositories)　 /　 [Daily refresh](https://github.com/ekjot9105-commits/ekjot9105-commits/actions/workflows/profile.yml)　 /　 [Contact me](https://ekjot9105-commits.github.io/Ekjot_portfolio/#contact)
