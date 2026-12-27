@@ -8,17 +8,20 @@ I’m **Ekjot Singh**. I build interactive worlds and tools for finding the few 
 
 The ship above is the one I built for [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio). I used React, TypeScript and Three.js to connect seven destinations in a single flight. **[Take the controls](https://ekjot9105-commits.github.io/Ekjot_portfolio/)** and select the ship to enter the cockpit.
 
-### 01　/　Choose the next destination
+### 01　/　Where should we fly next?
 
 <!-- snapshot -->
-![Flight path · Current location Earth](assets/route.svg)
+**Orbiting Earth.** Choose a world below and submit the prefilled public issue to vote.
 
-**In orbit around Earth**　 /　 [Vote for Mars](https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Mars&body=Destination%20selected.%20Submit%20without%20changing%20the%20title.)　 ·　 [Vote for Europa](https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Europa&body=Destination%20selected.%20Submit%20without%20changing%20the%20title.)　 ·　 [Vote for Titan](https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Titan&body=Destination%20selected.%20Submit%20without%20changing%20the%20title.)
-
-The first crew decides where we go.
+<p align="center"><a href="https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Mars&amp;body=Submit%20without%20changing%20the%20title."><img width="32%" src="assets/mars.svg" alt="Vote for Mars"></a> <a href="https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Europa&amp;body=Submit%20without%20changing%20the%20title."><img width="32%" src="assets/europa.svg" alt="Vote for Europa"></a> <a href="https://github.com/ekjot9105-commits/ekjot9105-commits/issues/new?title=BEYOND%20vote%20%2F%20Titan&amp;body=Submit%20without%20changing%20the%20title."><img width="32%" src="assets/titan.svg" alt="Vote for Titan"></a></p>
 <!-- /snapshot -->
 
-Pick a destination and submit the prefilled public GitHub issue. Your last vote each UTC day counts. The ship moves on the next daily refresh. Ties go to the destination that reached the winning count first.
+<details>
+<summary>How voting works</summary>
+
+Your last vote each UTC day counts. The ship moves on the next daily refresh. Ties go to the world that reached the winning count first.
+
+</details>
 
 ### 02　/　Inside the builds
 

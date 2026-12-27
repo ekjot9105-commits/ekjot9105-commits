@@ -20,8 +20,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          git diff --quiet -- README.md assets/activity.svg assets/route.svg flights.json && exit 0
+          git diff --quiet -- README.md assets/activity.svg flights.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh public GitHub activity' -- README.md assets/activity.svg assets/route.svg flights.json
+          git commit -m 'Refresh public GitHub activity' -- README.md assets/activity.svg flights.json
           git push
