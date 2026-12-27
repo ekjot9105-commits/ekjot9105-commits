@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="290" viewBox="0 0 900 290">
+
+<defs><radialGradient id="sun"><stop stop-color="#fffde3"/><stop offset=".23" stop-color="#ffa563"/><stop offset=".25" stop-color="#ff612e" stop-opacity=".5"/><stop offset="1" stop-color="#ff612e" stop-opacity="0"/></radialGradient>
+<pattern id="dust" width="139" height="97" patternUnits="userSpaceOnUse" fill="#89bcff" opacity=".44"><circle cx="26" cy="17" r="1"/><circle cx="92" cy="71" r=".7"/><circle cx="56" cy="39" r=".55"/></pattern></defs>
+<rect width="900" height="290" fill="#050a17"/><rect width="900" height="290" fill="url(#dust)"/>
+<g font-family="monospace" font-size="19" fill="#f6f8ff">
+<g transform="translate(223 145)"><circle r="48" fill="url(#sun)"/>
+<circle r="42" fill="none" stroke="#ff956c" stroke-opacity=".34"/>
+    <g transform="translate(251 -35)" fill="#ff956c">
+    <circle r="5"/><text x="18" y="6">TypeScript</text><text x="302" y="6" text-anchor="end">9</text></g><g class="orbit" style="animation-duration:65s">
+<g transform="translate(37.82 18.27)"><title>skill-share-platform</title>
+
+      <circle r="5" fill="#ff956c"/></g>
+<g transform="translate(17.23 38.30)"><title>AegisFlow</title>
+
+      <circle r="5" fill="#ff956c"/></g>
+<g transform="translate(-11.42 40.42)"><title>NexusGuard</title>
+
+      <circle r="5" fill="#ff956c"/></g>
+<g transform="translate(-34.73 23.62)"><title>village-jobs-connect</title>
+
+      <circle r="5" fill="#ff956c"/></g>
+<g transform="translate(-41.79 -4.23)"><title>Legal-Document-Intelligence-Platform</title>
+
+      <circle r="5" fill="#ff956c"/></g>
+<g transform="translate(-29.29 -30.10)"><title>AquaAlert</title>
+
+      <circle r="5" fill="#ff956c"/></g>
+<g transform="translate(-3.09 -41.89)"><title>EVENTCRAFT-AI</title>
+
+      <circle r="5" fill="#ff956c"/></g>
+<g transform="translate(24.56 -34.07)"><title>BreatheSafe</title>
+
+      <circle r="5" fill="#ff956c"/></g>
+<g transform="translate(40.71 -10.31)"><title>Ekjot_portfolio</title>
+<circle class="ping" r="11" stroke="white" fill="none"/>
+      <circle r="5" fill="#ff956c"/></g>
+</g><circle r="70" fill="none" stroke="#93cfff" stroke-opacity=".34"/>
+    <g transform="translate(251 -1)" fill="#93cfff">
+    <circle r="5"/><text x="18" y="6">Java</text><text x="302" y="6" text-anchor="end">3</text></g><g class="orbit" style="animation-duration:90s">
+<g transform="translate(-67.05 20.12)"><title>tactical-battle-engine</title>
+
+      <circle r="5" fill="#93cfff"/></g>
+<g transform="translate(16.10 -68.12)"><title>ShoppingCartSystem</title>
+
+      <circle r="5" fill="#93cfff"/></g>
+<g transform="translate(50.95 48.00)"><title>ekjotleetcode</title>
+
+      <circle r="5" fill="#93cfff"/></g>
+</g><circle r="98" fill="none" stroke="#ceb1ff" stroke-opacity=".34"/>
+    <g transform="translate(251 33)" fill="#ceb1ff">
+    <circle r="5"/><text x="18" y="6">Python</text><text x="302" y="6" text-anchor="end">3</text></g><g class="orbit" style="animation-duration:115s">
+<g transform="translate(50.18 -84.18)"><title>DRISHTI</title>
+
+      <circle r="5" fill="#ceb1ff"/></g>
+<g transform="translate(47.81 85.55)"><title>drishti2.O</title>
+
+      <circle r="5" fill="#ceb1ff"/></g>
+<g transform="translate(-97.99 -1.37)"><title>rag_based_AI</title>
+
+      <circle r="5" fill="#ceb1ff"/></g>
+</g><circle r="126" fill="none" stroke="#77e5cd" stroke-opacity=".34"/>
+    <g transform="translate(251 67)" fill="#77e5cd">
+    <circle r="5"/><text x="18" y="6">JavaScript</text><text x="302" y="6" text-anchor="end">1</text></g><g class="orbit" style="animation-duration:140s">
+<g transform="translate(25.52 123.39)"><title>Krishisetu</title>
+
+      <circle r="5" fill="#77e5cd"/></g>
+</g></g>
+<text x="470" y="58" font-size="16" letter-spacing="3" fill="#bccfe9">PRIMARY LANGUAGE</text>
+<path stroke="#334359" d="M470 74H780"/>
+</g></svg>
