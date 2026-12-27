@@ -11,7 +11,7 @@ I built [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio) with Reac
 ### 01　/　Contributions
 
 <!-- activity -->
-![565 contributions in 365 days. TypeScript 57.9%, Python 20.4%, JavaScript 16.9%, CSS 2.0%, Java 1.9%, Other 0.9%](assets/activity.svg)
+![567 contributions in 365 days. TypeScript 57.9%, Python 20.4%, JavaScript 16.9%, CSS 2.0%, Java 1.9%, Other 0.9%](assets/activity.svg)
 
 **GitHub streak**　8 days through 2026-12-27　 ·　 Best in the past year **17 days**
 
