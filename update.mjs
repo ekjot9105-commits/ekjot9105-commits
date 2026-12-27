@@ -25,7 +25,8 @@ if(days.length<365 || days.length!==counts.size) throw Error('Incomplete contrib
 const sum=arr=>arr.reduce((a,b)=>a+b,0)
 const year=days.slice(-365)
 const total=sum(year.map(d=>d.n))
-const weeks=Array.from({length:26},(_,i)=>sum(days.slice(-182+i*7,-175+i*7||undefined).map(d=>d.n)))
+const recentDays=year.slice(-26*7)
+const weeks=Array.from({length:26},(_,i)=>sum(recentDays.slice(i*7,(i+1)*7).map(d=>d.n)))
 const peak=Math.max(...weeks)
 const repoList=[]
 for(let page=1;;page++){
@@ -83,7 +84,7 @@ writeFileSync('assets/activity.svg',svg+'</g></svg>\n')
 const alt=total+' contributions in 365 days. '+languages.map(([l,n])=>l+' '+(100*n/size).toFixed(1)+'%').join(', ')
 const activity=[
   '!['+alt+'](assets/activity.svg)',
-  '<sub>GitHub profile calendar · Public projects and language totals exclude forks and this profile. [View contribution history](https://github.com/'+user+'?tab=overview)</sub>',
+  '<sub>Public project counts and language shares exclude forks and this profile.</sub>',
   '**Recently updated**　'+repoList.filter(r=>r.language&&!r.archived).slice(0,3).map(r=>'['+r.name+']('+r.html_url+')').join(' · ')
 ]
 const file=readFileSync('README.md','utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')

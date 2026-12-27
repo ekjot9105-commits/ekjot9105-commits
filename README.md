@@ -4,23 +4,23 @@
   <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/">Fly BEYOND</a>　 /　 <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#overview">Quick overview</a>　 /　 <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/Ekjot-Singh.pdf">Résumé</a>　 /　 <a href="https://www.linkedin.com/in/ekjot-singh-088814374/">LinkedIn</a>
 </p>
 
-I’m **Ekjot Singh**. I build interactive worlds and tools for finding the few seconds of footage, lines of text or changes in a contract that matter.
+I’m **Ekjot Singh**. I build 3D web experiences and AI tools for searching lectures, reviewing camera footage and comparing contracts.
 
-The ship above is the one I built for [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio). I used React, TypeScript and Three.js to connect seven destinations in a single flight. **[Take the controls](https://ekjot9105-commits.github.io/Ekjot_portfolio/)** and select the ship to enter the cockpit.
+I built [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio) with React, TypeScript and Three.js. In the portfolio, select the ship to see the seven destinations from the cockpit.
 
 ### 01　/　Contributions
 
 <!-- activity -->
 ![559 contributions in 365 days. TypeScript 57.9%, Python 20.4%, JavaScript 16.9%, CSS 2.0%, Java 1.9%, Other 0.9%](assets/activity.svg)
 
-<sub>GitHub profile calendar · Public projects and language totals exclude forks and this profile. [View contribution history](https://github.com/ekjot9105-commits?tab=overview)</sub>
+<sub>Public project counts and language shares exclude forks and this profile.</sub>
 
 **Recently updated**　[ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode) · [Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio) · [BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe)
 <!-- /activity -->
 
 ### 02　/　Open source
 
-[4 merged pull requests outside my own repositories](https://github.com/pulls?q=is%3Apr+author%3Aekjot9105-commits+is%3Amerged+-user%3Aekjot9105-commits)
+[4 merged pull requests outside my own repositories](https://github.com/search?q=author%3Aekjot9105-commits+is%3Apr+is%3Amerged+-user%3Aekjot9105-commits&type=pullrequests)
 
 At [Vicharanashala · FLN](https://github.com/vicharanashala/fln), I worked on how teachers access accounts, submit assessments and review student work.
 
@@ -39,9 +39,9 @@ At [Vicharanashala · FLN](https://github.com/vicharanashala/fln), I worked on h
 
 **DRISHTI**　 /　 Computer vision
 
-When did the vehicle cross the line? Scrub through a simulated track to see the exact frame. In the full project, ByteTrack keeps a vehicle’s identity across frames so a reviewer can follow the event.
+I used YOLOv8 and ByteTrack to track vehicles across frames. Scrub through the simulated crossing to see when the system flags an event.
 
-[Review a crossing ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti) · [Python source](https://github.com/ekjot9105-commits/DRISHTI)
+[Review a crossing ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti) · [Source](https://github.com/ekjot9105-commits/DRISHTI)
 
 </td></tr>
 <tr><td><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture"><img src="assets/lecture.png" alt="Saved lecture retrieval results"></a></td>
@@ -49,9 +49,9 @@ When did the vehicle cross the line? Scrub through a simulated track to see the 
 
 **Lecture AI**　 /　 Semantic search
 
-Ask what an HTML tag is and a search can return a passage about file extensions. Inspect a saved run to see which transcript excerpts the model received.
+I built a search tool that retrieves lecture excerpts before generating an answer. Inspect a saved search to see why a question about HTML tags also matched a passage about file extensions.
 
-[Inspect the retrieval ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture) · [Python source](https://github.com/ekjot9105-commits/rag_based_AI)
+[Inspect the retrieval ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture) · [Source](https://github.com/ekjot9105-commits/rag_based_AI)
 
 </td></tr>
 <tr><td><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lexora"><img src="assets/lexora.png" alt="Two sample contract drafts with the changed wording highlighted"></a></td>
@@ -59,7 +59,7 @@ Ask what an HTML tag is and a search can return a passage about file extensions.
 
 **Lexora**　 /　 Document comparison
 
-A payment deadline moves from 15 to 45 days. Compare sample clauses side by side and check the explanation against the original wording.
+Lexora highlights changes between contract drafts. Try the sample to see a payment deadline shift from 15 to 45 days and check the explanation against both clauses.
 
 [Compare drafts ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lexora) · [Source](https://github.com/ekjot9105-commits/Legal-Document-Intelligence-Platform)
 
