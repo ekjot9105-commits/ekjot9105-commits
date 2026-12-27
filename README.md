@@ -37,38 +37,23 @@ I contributed to [Vicharanashala FLN](https://github.com/vicharanashala/fln), wh
 
 ### 03　/　Selected projects
 
-<table>
-<tr><td width="39%"><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/drishti.png"><img src="assets/drishti.webp" alt="DRISHTI synthetic vehicle crossing"></picture></a></td>
-<td>
+<a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/drishti.png"><img width="100%" src="assets/drishti.webp" alt="DRISHTI · Computer vision"></picture></a>
 
-**DRISHTI**　 /　 Computer vision
+**When did the vehicle cross the line?** I paired YOLOv8 with ByteTrack to follow the same vehicle across frames. Scrub through the simulated crossing to find the frame that triggers the alert.
 
-I used YOLOv8 and ByteTrack to track vehicles across frames. Scrub through the simulated crossing to see when the system flags an event.
+[Review the crossing ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti)　 /　 [View source](https://github.com/ekjot9105-commits/DRISHTI)
 
-[Review a crossing ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/drishti) · [Source](https://github.com/ekjot9105-commits/DRISHTI)
+<a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lecture.png"><img width="100%" src="assets/lecture.webp" alt="Lecture AI · Semantic search"></picture></a>
 
-</td></tr>
-<tr><td><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lecture.png"><img src="assets/lecture.webp" alt="Saved lecture retrieval results"></picture></a></td>
-<td>
+**Which lecture explains an HTML tag?** I indexed transcript passages with embeddings so students can search by meaning. Compare the three matches from a saved query and see which passage actually answers it.
 
-**Lecture AI**　 /　 Semantic search
+[Inspect the search ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture)　 /　 [View source](https://github.com/ekjot9105-commits/rag_based_AI)
 
-I built a search tool that retrieves lecture excerpts before generating an answer. Inspect a saved search to see why a question about HTML tags also matched a passage about file extensions.
+<a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lexora"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lexora.png"><img width="100%" src="assets/lexora.webp" alt="Lexora · Document comparison"></picture></a>
 
-[Inspect the retrieval ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lecture) · [Source](https://github.com/ekjot9105-commits/rag_based_AI)
+**How much notice does the new contract require?** I built a side-by-side comparison that keeps the original wording visible. In the sample, the cancellation window drops from 30 days to 14. Switch clauses to check the payment terms.
 
-</td></tr>
-<tr><td><a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lexora"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/lexora.png"><img src="assets/lexora.webp" alt="Two sample contract drafts with the changed wording highlighted"></picture></a></td>
-<td>
-
-**Lexora**　 /　 Document comparison
-
-Lexora highlights changes between contract drafts. Try the sample to see a payment deadline shift from 15 to 45 days and check the explanation against both clauses.
-
-[Compare drafts ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lexora) · [Source](https://github.com/ekjot9105-commits/Legal-Document-Intelligence-Platform)
-
-</td></tr>
-</table>
+[Compare the drafts ↗](https://ekjot9105-commits.github.io/Ekjot_portfolio/#projects/lexora)　 /　 [View source](https://github.com/ekjot9105-commits/Legal-Document-Intelligence-Platform)
 
 ### 04　/　Engineering toolkit
 
@@ -77,9 +62,11 @@ Lexora highlights changes between contract drafts. Try the sample to see a payme
 ### 05　/　Problem solving
 
 <!-- solutions -->
-[![66 synced solutions · 19 / 35 / 12 easy, medium, hard · 4 day streak](assets/practice.svg)](https://github.com/ekjot9105-commits/ekjotleetcode)
+[![459 solved on LeetCode · 224 / 203 / 32 easy, medium, hard](assets/practice.svg)](https://leetcode.com/u/k5Ql5o8dGA/)
 
-**Recent solutions**　[First missing positive](https://github.com/ekjot9105-commits/ekjotleetcode/tree/HEAD/0041-first-missing-positive) · [Traffic signal color](https://github.com/ekjot9105-commits/ekjotleetcode/tree/HEAD/3894-traffic-signal-color) · [Toggle light bulbs](https://github.com/ekjot9105-commits/ekjotleetcode/tree/HEAD/3842-toggle-light-bulbs)
+**[LeetCode · k5Ql5o8dGA](https://leetcode.com/u/k5Ql5o8dGA/)**
+
+Recent accepted problems　[Traffic Signal Color](https://leetcode.com/problems/traffic-signal-color/) · [Toggle Light Bulbs](https://leetcode.com/problems/toggle-light-bulbs/) · [Bulb Switcher II](https://leetcode.com/problems/bulb-switcher-ii/)
 <!-- /solutions -->
 
 [![Get in touch with Ekjot Singh](assets/contact.svg)](https://ekjot9105-commits.github.io/Ekjot_portfolio/#contact)

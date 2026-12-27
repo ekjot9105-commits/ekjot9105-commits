@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [update.mjs, .github/workflows/profile.yml]
+    paths: [update.mjs, leetcode.mjs, .github/workflows/profile.yml]
 permissions:
   contents: write
 jobs:
