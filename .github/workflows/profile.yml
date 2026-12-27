@@ -4,7 +4,7 @@ on:
     - cron: '17 1 * * *'
   workflow_dispatch:
   push:
-    branches: [main, profile-preview]
+    branches: [main]
     paths: [update.mjs, .github/workflows/profile.yml]
 permissions:
   contents: write
