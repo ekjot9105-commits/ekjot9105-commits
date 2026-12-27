@@ -4,7 +4,7 @@ on:
     - cron: '17 1 * * *'
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, profile-preview]
     paths: [update.mjs, .github/workflows/profile.yml]
 permissions:
   contents: write
@@ -19,8 +19,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: |
-          git diff --quiet -- README.md assets/activity.svg && exit 0
+          git add README.md assets/activity.svg assets/practice.svg
+          git diff --cached --quiet -- README.md assets/activity.svg assets/practice.svg && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh public GitHub activity' -- README.md assets/activity.svg
+          git commit -m 'Refresh public GitHub activity' -- README.md assets/activity.svg assets/practice.svg
           git push

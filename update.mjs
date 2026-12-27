@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync} from 'node:fs'
+﻿import {readFileSync,writeFileSync} from 'node:fs'
 const user='ekjot9105-commits'
 const headers={'User-Agent':'BEYOND-profile'}
 if(process.env.GITHUB_TOKEN) headers.Authorization='Bearer '+process.env.GITHUB_TOKEN
@@ -44,7 +44,7 @@ const languages=[...bytes].sort((a,b)=>b[1]-a[1])
 const size=sum([...bytes.values()])
 if(!size)throw Error('No languages')
 if(languages.length>6)languages.push(['Other',sum(languages.splice(5).map(pair=>pair[1]))])
-const merged=await api('search/issues?q=author:'+user+'+is:pr+is:merged+-user:'+user+'&sort=created&order=desc')
+const merged=await api('search/issues?q=author:'+user+'+is:pr+is:merged+-user:'+user+'&sort=updated&order=desc&per_page=100')
 if(merged.incomplete_results)throw Error('Incomplete PR search')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const coral='#ff936e',ice='#92dfff',white='#f5f9ff',gray='#adbfd6'
@@ -87,7 +87,64 @@ const activity=[
   '<sub>Public project counts and language shares exclude forks and this profile.</sub>',
   '**Recently updated**　'+repoList.filter(r=>r.language&&!r.archived).slice(0,3).map(r=>'['+r.name+']('+r.html_url+')').join(' · ')
 ]
-const file=readFileSync('README.md','utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
-const pattern=/<!-- activity -->[\s\S]*?<!-- \/activity -->/
-if(!pattern.test(file))throw Error('Missing markers')
-writeFileSync('README.md',file.replace(pattern,()=> '<!-- activity -->\n'+activity.join('\n\n')+'\n<!-- /activity -->').replace(/\d+ merged pull requests outside/,merged.total_count+' merged pull requests outside'))
+function streaks(dates) {
+  let run=0,best=0
+  for(const {date} of year){
+    run=dates.has(date)?run+1:0
+    best=Math.max(run,best)
+  }
+  return [run,best]
+}
+const [current,best]=streaks(new Set(year.filter(d=>d.n).map(d=>d.date)))
+const repo='repos/'+user+'/ekjotleetcode'
+const stats=JSON.parse(Buffer.from((await api(repo+'/contents/stats.json')).content,'base64').toString()).leetcode
+const levels=['easy','medium','hard'].map(k=>stats[k])
+if(!levels.every(Number.isInteger))throw Error('Invalid LeetHub totals')
+const uploads=[]
+for(let page=1;;page++){
+  const commits=await api(repo+'/commits?since='+year[0].date+'T00:00:00Z&per_page=100&page='+page)
+  uploads.push(...commits.filter(c=>/^Time:.*LeetHub/i.test(c.commit.message)))
+  if(commits.length<100)break
+}
+const [practice,record]=streaks(new Set(uploads.map(c=>c.commit.author.date.slice(0,10))))
+const recent=[]
+for(const c of uploads.slice(0,8)){
+  const change=await api(repo+'/commits/'+c.sha)
+  const folder=change.files.find(f=>/^\d+-[\w-]+\//.test(f.filename))?.filename.split('/')[0]
+  if(!folder||recent.includes(folder))continue
+  recent.push(folder)
+  if(recent.length===3)break
+}
+const solved=sum(levels)
+let card='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="270" viewBox="0 0 1000 270"><rect width="1000" height="270" rx="22" fill="#091528"/><g font-family="Arial,sans-serif">'
+let offset=0
+levels.forEach((n,i)=>{
+  const pct=100*n/(solved||1),color=['#77e1c3','#ffb06b','#c4a4ff'][i]
+  card+='<circle cx="143" cy="135" r="95" transform="rotate(-90 143 135)" fill="none" stroke="'+color+'" stroke-width="16" pathLength="100" stroke-dasharray="'+Math.max(0,pct-.6)+' 100" stroke-dashoffset="-'+offset+'"/>'
+  offset+=pct
+  card+=label(300+205*i,105,n,44,color)+label(300+205*i,140,['Easy','Medium','Hard'][i],23,gray)
+})
+card+=label(143,140,solved,54,white,'middle')+label(143,171,'synced',20,gray,'middle')
+card+=label(300,43,'LEETCODE   /   SOLUTION ARCHIVE',18,coral)
+card+=label(300,204,'Upload streak   '+practice+'d     /     Best   '+record+'d',25)+label(300,241,'LeetHub uploads · last 365 days · UTC',18,gray)
+writeFileSync('assets/practice.svg',card+'</g></svg>\n')
+const solutions=[
+  '[!['+solved+' synced solutions · '+levels.join(' / ')+' easy, medium, hard · '+practice+' day streak](assets/practice.svg)](https://github.com/'+user+'/ekjotleetcode)',
+  recent.length?'**Recent solutions**　'+recent.map(f=>'['+f.replace(/^\d+-/,'').replaceAll('-',' ').replace(/^./,s=>s.toUpperCase())+'](https://github.com/'+user+'/ekjotleetcode/tree/HEAD/'+f+')').join(' · '):''
+]
+const titles=new Map([[878,'PDF evaluation'],[873,'Teacher account provisioning'],[877,'Assessment modes'],[864,'Contributor onboarding']])
+const rows=merged.items.filter(p=>p.pull_request?.merged_at).sort((a,b)=>b.pull_request.merged_at.localeCompare(a.pull_request.merged_at)).slice(0,5).map(p=>{
+  const project=p.repository_url.split('/').slice(-2).join('/')
+  const title=project==='vicharanashala/fln'&&titles.has(p.number)?titles.get(p.number):p.title
+  const safe=esc(title).replace(/[^\p{L}\p{N} .,():+–—-]/gu,' ').slice(0,95)
+  return '| '+p.pull_request.merged_at.slice(0,10)+' | ['+project+' #'+p.number+']('+p.html_url+') | '+safe+' |'
+})
+const prs=['['+merged.total_count+' merged pull requests outside my own repositories](https://github.com/search?q=author%3A'+user+'+is%3Apr+is%3Amerged+-user%3A'+user+'&type=pullrequests)', ['| Merged | Pull request | Change |','| --- | --- | --- |',...rows].join('\n')]
+activity.splice(1,0,'**GitHub streak**　'+current+' days through '+year.at(-1).date+'　 ·　 Best in the past year **'+best+' days**')
+let file=readFileSync('README.md','utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
+for(const [name,parts] of Object.entries({activity,prs,solutions})){
+  const start='<!-- '+name+' -->',end='<!-- /'+name+' -->'
+  if(!file.includes(start)||!file.includes(end))throw Error('Missing '+name)
+  file=file.split(start)[0]+start+'\n'+parts.filter(Boolean).join('\n\n')+'\n'+end+file.split(end)[1]
+}
+writeFileSync('README.md',file)

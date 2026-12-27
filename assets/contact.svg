@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="166" viewBox="0 0 1000 166">
+<defs>
+<radialGradient id="rim"><stop offset=".94" stop-color="#09192f"/><stop offset=".985" stop-color="#164774"/><stop offset=".998" stop-color="#93daff"/><stop offset="1" stop-color="#358eff" stop-opacity="0"/></radialGradient>
+<pattern id="stars" width="151" height="79" patternUnits="userSpaceOnUse" fill="#b1dbff"><circle cx="27" cy="43" r="1"/><circle cx="124" cy="17" r=".7"/><circle cx="77" cy="8" r=".6"/></pattern>
+</defs>
+<rect width="1000" height="166" rx="18" fill="#040b19"/>
+<rect width="1000" height="166" fill="url(#stars)"/>
+<circle cx="800" cy="1190" r="1080" fill="url(#rim)"/>
+<text x="44" y="66" fill="#ff946e" font-family="monospace" font-size="18" letter-spacing="5">BEYOND</text>
+<text x="42" y="117" fill="white" font-family="Arial,sans-serif" font-size="42" font-weight="bold">Get in touch ↗</text>
+<style>@media(prefers-reduced-motion:no-preference){.ship{animation:fly 13s ease-in-out infinite}}@keyframes fly{0%{transform:translate(380px,146px) scale(1.2);opacity:0}12%,70%{opacity:1}100%{transform:translate(949px,11px) scale(.14);opacity:0}}</style>
+<g class="ship" transform="translate(680 75)"><g transform="rotate(-14)">
+<path fill="#69cfff" d="M-102 0L0 -5V5Z"/><path fill="#fff" d="M-54 0L0 -2V2Z"/>
+<path fill="#829ebb" d="M-9 -24L21 -3V3L-9 24L-4 0Z"/><path fill="#f6faff" d="M-6 -6H16L38 0L16 6H-6Z"/><path fill="#ff936e" d="M0 -6H5V6H0Z"/></g></g></svg>
