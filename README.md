@@ -1,4 +1,4 @@
-﻿<a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/flight.png"><img width="100%" src="assets/flight.webp" alt="Ekjot Singh · Mission Control · Fly the BEYOND spacecraft"></picture></a>
+<a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/flight.png"><img width="100%" src="assets/flight.webp" alt="Ekjot Singh · Mission Control · Fly the BEYOND spacecraft"></picture></a>
 
 <p align="center">
   <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/">Fly BEYOND</a>　 /　 <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/#overview">Quick overview</a>　 /　 <a href="https://ekjot9105-commits.github.io/Ekjot_portfolio/Ekjot-Singh.pdf">Résumé</a>　 /　 <a href="https://www.linkedin.com/in/ekjot-singh-088814374/">LinkedIn</a>
@@ -11,7 +11,9 @@ I built [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio) with Reac
 ### 01　/　Contributions
 
 <!-- activity -->
-![560 contributions in 365 days. TypeScript 57.9%, Python 20.4%, JavaScript 16.9%, CSS 2.0%, Java 1.9%, Other 0.9%](assets/activity.svg)
+![565 contributions in 365 days. TypeScript 57.9%, Python 20.4%, JavaScript 16.9%, CSS 2.0%, Java 1.9%, Other 0.9%](assets/activity.svg)
+
+**GitHub streak**　8 days through 2026-12-27　 ·　 Best in the past year **17 days**
 
 <sub>Public project counts and language shares exclude forks and this profile.</sub>
 
@@ -23,6 +25,14 @@ I built [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio) with Reac
 I contributed to [Vicharanashala FLN](https://github.com/vicharanashala/fln), where I fixed how the assessment service handles unreadable PDFs, added teacher account provisioning and mapped concepts to assessment modes.
 
 <!-- prs -->
+[4 merged pull requests outside my own repositories](https://github.com/search?q=author%3Aekjot9105-commits+is%3Apr+is%3Amerged+-user%3Aekjot9105-commits&type=pullrequests)
+
+| Merged | Pull request | Change |
+| --- | --- | --- |
+| 2026-11-17 | [vicharanashala/fln #878](https://github.com/vicharanashala/fln/pull/878) | PDF evaluation |
+| 2026-11-16 | [vicharanashala/fln #873](https://github.com/vicharanashala/fln/pull/873) | Teacher account provisioning |
+| 2026-11-16 | [vicharanashala/fln #877](https://github.com/vicharanashala/fln/pull/877) | Assessment modes |
+| 2026-10-23 | [vicharanashala/fln #864](https://github.com/vicharanashala/fln/pull/864) | Contributor onboarding |
 <!-- /prs -->
 
 ### 03　/　Selected projects
@@ -67,6 +77,9 @@ Lexora highlights changes between contract drafts. Try the sample to see a payme
 ### 05　/　Problem solving
 
 <!-- solutions -->
+[![66 synced solutions · 19 / 35 / 12 easy, medium, hard · 4 day streak](assets/practice.svg)](https://github.com/ekjot9105-commits/ekjotleetcode)
+
+**Recent solutions**　[First missing positive](https://github.com/ekjot9105-commits/ekjotleetcode/tree/HEAD/0041-first-missing-positive) · [Traffic signal color](https://github.com/ekjot9105-commits/ekjotleetcode/tree/HEAD/3894-traffic-signal-color) · [Toggle light bulbs](https://github.com/ekjot9105-commits/ekjotleetcode/tree/HEAD/3842-toggle-light-bulbs)
 <!-- /solutions -->
 
 [![Get in touch with Ekjot Singh](assets/contact.svg)](https://ekjot9105-commits.github.io/Ekjot_portfolio/#contact)
