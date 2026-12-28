@@ -11,13 +11,13 @@ I built [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio) with Reac
 ### 01　/　Contributions
 
 <!-- activity -->
-![566 contributions in 365 days. TypeScript 57.9%, Python 20.4%, JavaScript 16.9%, CSS 2.0%, Java 1.9%, Other 0.9%](assets/activity.svg)
+![576 contributions in 365 days. TypeScript 58.0%, Python 20.4%, JavaScript 16.8%, CSS 2.1%, Java 1.9%, Other 0.9%](assets/activity.svg)
 
-**GitHub streak**　8 days through 2026-12-27　 ·　 Best in the past year **17 days**
+**GitHub streak**　9 days through 2026-12-28　 ·　 Best in the past year **17 days**
 
 <sub>Public project counts and language shares exclude forks and this profile.</sub>
 
-**Recently updated**　[ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode) · [Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio) · [BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe)
+**Recently updated**　[Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio) · [ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode) · [BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe)
 <!-- /activity -->
 
 ### 02　/　Open source
