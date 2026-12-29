@@ -11,13 +11,13 @@ I built [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio) with Reac
 ### 01　/　Contributions
 
 <!-- activity -->
-![576 contributions in 365 days. TypeScript 58.0%, Python 20.4%, JavaScript 16.8%, CSS 2.1%, Java 1.9%, Other 0.9%](assets/activity.svg)
+![579 contributions in 365 days. TypeScript 58.0%, Python 20.3%, JavaScript 16.8%, CSS 2.1%, Java 1.9%, Other 0.9%](assets/activity.svg)
 
-**GitHub streak**　9 days through 2026-12-28　 ·　 Best in the past year **17 days**
+**GitHub streak**　10 days through 2026-12-29　 ·　 Best in the past year **17 days**
 
 <sub>Public project counts and language shares exclude forks and this profile.</sub>
 
-**Recently updated**　[Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio) · [ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode) · [BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe)
+**Recently updated**　[ekjotleetcode](https://github.com/ekjot9105-commits/ekjotleetcode) · [Ekjot_portfolio](https://github.com/ekjot9105-commits/Ekjot_portfolio) · [BreatheSafe](https://github.com/ekjot9105-commits/BreatheSafe)
 <!-- /activity -->
 
 ### 02　/　Open source
@@ -62,11 +62,11 @@ I contributed to [Vicharanashala FLN](https://github.com/vicharanashala/fln), wh
 ### 05　/　Problem solving
 
 <!-- solutions -->
-[![459 solved on LeetCode · 224 / 203 / 32 easy, medium, hard](assets/practice.svg)](https://leetcode.com/u/k5Ql5o8dGA/)
+[![460 solved on LeetCode · 224 / 204 / 32 easy, medium, hard](assets/practice.svg)](https://leetcode.com/u/k5Ql5o8dGA/)
 
 **[LeetCode · k5Ql5o8dGA](https://leetcode.com/u/k5Ql5o8dGA/)**
 
-Recent accepted problems　[Traffic Signal Color](https://leetcode.com/problems/traffic-signal-color/) · [Toggle Light Bulbs](https://leetcode.com/problems/toggle-light-bulbs/) · [Bulb Switcher II](https://leetcode.com/problems/bulb-switcher-ii/)
+Recent accepted problems　[Minimum Lights to Illuminate a Road](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/) · [Traffic Signal Color](https://leetcode.com/problems/traffic-signal-color/) · [Toggle Light Bulbs](https://leetcode.com/problems/toggle-light-bulbs/)
 <!-- /solutions -->
 
 [![Get in touch with Ekjot Singh](assets/contact.svg)](https://ekjot9105-commits.github.io/Ekjot_portfolio/#contact)
