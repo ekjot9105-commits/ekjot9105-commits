@@ -13,7 +13,7 @@ I built [BEYOND](https://github.com/ekjot9105-commits/Ekjot_portfolio) with Reac
 <!-- activity -->
 ![579 contributions in 365 days. TypeScript 58.0%, Python 20.3%, JavaScript 16.8%, CSS 2.1%, Java 1.9%, Other 0.9%](assets/activity.svg)
 
-**GitHub streak**　0 days through 2026-12-30　 ·　 Best in the past year **17 days**
+**GitHub streak**　0 days through 2026-12-31　 ·　 Best in the past year **17 days**
 
 <sub>Public project counts and language shares exclude forks and this profile.</sub>
 
